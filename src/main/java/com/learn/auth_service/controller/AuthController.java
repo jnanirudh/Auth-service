@@ -1,16 +1,48 @@
-package com.learn.auth_service.controller;
+package com.example.authservice.controller;
 
+import com.example.authservice.model.ApiResponse;
+import com.example.authservice.model.AuthResponse;
+import com.example.authservice.model.LoginRequest;
+import com.example.authservice.model.RegisterRequest;
+import com.example.authservice.service.AuthService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-@RestController //Makes the HTTPS response in JSON format
-@RequestMapping("auth") //Endpoints get mapped with 'auth'
+@RestController                  // marks this class as a REST API controller
+@RequestMapping("/auth")         // all endpoints in this class start with /auth
+@RequiredArgsConstructor         // lombok generates the constructor for injection
 public class AuthController {
-    @Autowired
-    AuthService authService; //To call the service layer
 
-    
+    private final AuthService authService;  // service does all the work
 
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<String>> register(
+            @Valid @RequestBody RegisterRequest request) {
+        return authService.register(request);  // just delegates, nothing else
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
+            @Valid @RequestBody LoginRequest request) {
+        return authService.login(request);     // just delegates, nothing else
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<ApiResponse<AuthResponse>> refresh(
+            @RequestHeader("Authorization") String refreshToken) {
+        return authService.refreshToken(refreshToken);
+    }
+
+    @GetMapping("/validate")
+    public ResponseEntity<ApiResponse<String>> validate(
+            @RequestHeader("Authorization") String token) {
+        return authService.validateToken(token);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse<String>> logout(
+            @RequestHeader("Authorization") String token) {
+        return authService.logout(token);
+    }
 }
