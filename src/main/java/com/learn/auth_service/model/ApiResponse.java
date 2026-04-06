@@ -9,6 +9,8 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+
+// T is a placeholder for any Data Type
 public class ApiResponse<T> {
     private String message;
     private T data;
