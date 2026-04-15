@@ -29,4 +29,6 @@ public class RegisterRequest {
     private String password;
 
     private Role role = Role.STUDENT;  // default role is STUDENT
+
+    private String adminCode;  // required only if role = ADMIN (4-digit code)
 }

@@ -1,35 +1,32 @@
-package com.example.authservice.controller;
+package com.learn.auth_service.controller;
 
-import com.example.authservice.model.ApiResponse;
-import com.example.authservice.model.AuthResponse;
-import com.example.authservice.model.LoginRequest;
-import com.example.authservice.model.RegisterRequest;
-import com.example.authservice.service.AuthService;
+import com.learn.auth_service.model.ApiResponse;
+import com.learn.auth_service.model.AuthResponse;
+import com.learn.auth_service.model.LoginRequest;
+import com.learn.auth_service.model.RegisterRequest;
+import com.learn.auth_service.service.AuthService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController                  // marks this class as a REST API controller
-@RequestMapping("/auth")         // all endpoints in this class start with /auth
-@RequiredArgsConstructor         // lombok generates the constructor for injection
-
+@RestController
+@RequestMapping("/auth")
 public class AuthController {
 
     @Autowired
-    AuthService authService;  // service does all the work
+    AuthService authService;
 
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<String>> register(
             @Valid @RequestBody RegisterRequest request) {
-        return authService.register(request); 
+        return authService.register(request);
     }
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<AuthResponse>> login(
             @Valid @RequestBody LoginRequest request) {
-        return authService.login(request);   
+        return authService.login(request);
     }
 
     @PostMapping("/refresh")
